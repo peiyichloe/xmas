@@ -178,6 +178,10 @@ body.sealed .countdown{ position:absolute; visibility:hidden }
   .seal{ animation:none } .snow{ display:none }
 }
 body.sealed:not(.ready) .envelope{ opacity:0 }
+*{ -webkit-tap-highlight-color:transparent }
+:focus:not(:focus-visible){ outline:none }
+.card:focus, .card:focus-visible, button:focus, a:focus{ outline:none }
+.card{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none }
 </style>
 </head>
 <body class="sealed">
@@ -248,16 +252,21 @@ body.sealed:not(.ready) .envelope{ opacity:0 }
   let angle = 0;            // 0 = front, 180 = back
   let touched = false, busy = 0;
 
-  const set = (deg) => {
+  let faceTimer = 0;
+  const set = (deg, animated = false) => {
     card.style.setProperty('--flip', deg + 'deg');
     const d = ((deg % 360) + 360) % 360;              // which face points at us
-    card.classList.toggle('facing-back', d > 90 && d < 270);
+    const back = d > 90 && d < 270;
+    clearTimeout(faceTimer);
+    if (back || !animated) card.classList.toggle('facing-back', back);
+    // turning back to the front: keep the names hidden until the card is past halfway
+    else faceTimer = setTimeout(() => card.classList.remove('facing-back'), 800);
   };
   const settle = (deg) => {
     angle = deg; busy = Date.now() + 1300;
     card.classList.remove('dragging', 'tilting', 'peek');
     card.classList.toggle('is-back', ((deg % 360) + 360) % 360 === 180);
-    set(deg);
+    set(deg, true);
   };
   const flip = (dir = 1) => settle(angle + 180 * dir);
   document.addEventListener('showback', () => { touched = true; settle(180); });
