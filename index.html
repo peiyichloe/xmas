@@ -141,17 +141,17 @@ body.sealed .countdown{ position:absolute; visibility:hidden }
 .env-flap{ z-index:3; transform-origin:50% 0; transition:transform .8s cubic-bezier(.65,0,.35,1) }
 .envelope.open .env-flap{ transform:rotateX(180deg); z-index:0 }
 .seal{
-  position:absolute; left:50%; top:54%; width:17%; aspect-ratio:1; transform:translate(-50%,-50%);
-  border-radius:50%; border:0; padding:0; cursor:pointer; z-index:4; background:#F6F4F0;
-  box-shadow:0 3px 10px rgba(110,40,40,.22), inset 0 0 0 2px #fff;
-  display:grid; place-items:center; transition:transform .5s cubic-bezier(.22,1,.36,1), opacity .5s ease;
+  position:absolute; left:50%; top:53%; width:23%; aspect-ratio:1089/1109; transform:translate(-50%,-50%);
+  border:0; padding:0; cursor:pointer; z-index:4; background:none;
+  transition:transform .5s cubic-bezier(.22,1,.36,1), opacity .5s ease;
   animation:breathe 2.8s ease-in-out infinite;
 }
-.seal-cherry{ position:relative; overflow:hidden; width:56%; aspect-ratio:195/262; display:block }
-.seal-cherry img{ position:absolute; width:820.5%; left:-376.9%; top:-141.2%; max-width:none; display:block }
+/* Bailey, die-cut sticker: white border + soft shadow follow her outline */
+.seal-dog{ width:100%; height:100%; display:block; pointer-events:none;
+  filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 4px 8px rgba(110,40,40,.28)) }
 .seal:hover{ transform:translate(-50%,-50%) scale(1.07) }
 .envelope.open .seal{ opacity:0; transform:translate(-50%,-50%) scale(.6); pointer-events:none; animation:none }
-@keyframes breathe{ 50%{ box-shadow:0 3px 10px rgba(110,40,40,.22), 0 0 0 9px rgba(255,255,255,.45), inset 0 0 0 2px #fff } }
+@keyframes breathe{ 50%{ transform:translate(-50%,-50%) scale(1.05) rotate(-2deg) } }
 
 /* ---------- snow ---------- */
 .snow{ position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:10 }
@@ -183,7 +183,7 @@ body.sealed .countdown{ position:absolute; visibility:hidden }
     <path d="M0 7 Q0 0 7 0 L293 0 Q300 0 300 7 L163 106 Q150 115 137 106 Z" fill="#F6B9BD" stroke="rgba(160,50,60,.16)" stroke-width="1"/>
   </svg>
   <button class="seal" id="seal" type="button" aria-label="拆開信封">
-    <span class="seal-cherry"><img src="img/plate.png" alt=""></span>
+    <img class="seal-dog" src="img/bailey.png" alt="Bailey">
   </button>
 </div>
 <div class="snow" id="snow" aria-hidden="true"></div>
