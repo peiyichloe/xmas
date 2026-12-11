@@ -21,12 +21,15 @@ body{ background:#ECE8E1; color:var(--ink); font-family:'Iansui',serif; min-heig
   box-shadow:0 24px 60px rgba(60,50,30,.16), 0 3px 10px rgba(60,50,30,.08); padding:28px 0 48px; overflow:hidden }
 
 /* ---------- illustration (picture 1, its old words hidden) ---------- */
-.art{ position:relative; width:100%; aspect-ratio:1400/885; overflow:hidden; container-type:inline-size }
+.art{ position:relative; width:78%; margin:0 auto; aspect-ratio:1400/885; overflow:hidden; container-type:inline-size }
 .full{ position:absolute; width:114.2857%; left:-10.714%; top:-20.339%; aspect-ratio:4/3 }
 .full img{ width:100%; height:100%; display:block }
 .cover{ position:absolute; background:var(--paper) }
 .c-title{ left:35.94%; width:29.38%; top:52.08%; height:20.42%; display:grid; place-items:center }
 .c-tail{ left:55.94%; width:6.25%; top:71.67%; height:3.17% }
+.c-cherry{ left:45.6%; width:12.6%; top:29.2%; height:24% }
+.cherry{ position:absolute; overflow:hidden; left:45.94%; width:12.19%; top:41.25%; height:23.33% }
+.cherry img{ position:absolute; width:820.5% !important; height:auto !important; left:-376.9%; top:-126.8%; max-width:none }
 .c-date{ left:4.69%; width:27.2%; top:87.2%; height:6% }
 .c-addr{ left:62.5%; width:34.06%; top:85.42%; height:6.25% }
 .title{ margin:0 0 6px; text-align:center; font-family:'Homemade Apple',cursive; font-weight:400; color:var(--red); font-size:clamp(40px, 8vw, 60px); line-height:1.5 }
@@ -67,6 +70,8 @@ li:last-child{ border-bottom:1px dashed rgba(74,74,30,.35) }
       <div class="cover c-addr"></div>
       <div class="cover c-date"></div>
       <div class="cover c-title"></div>
+      <div class="cover c-cherry"></div>
+      <div class="cherry"><img src="img/plate.png" alt=""></div>
     </div>
   </div>
 
