@@ -60,7 +60,8 @@ body{
 }
 .card.is-back .side::after{ transform:translateX(120%) }
 .card.dragging .side::after{ transition:none }
-.back{ transform:rotateY(180deg) }
+.back{ transform:rotateY(180deg) translateZ(2px) }
+.front{ transform:translateZ(2px) }   /* each face sits just outside the middle, so the one facing you always wins */
 
 /* ---------- front ---------- */
 .front{ background:repeating-linear-gradient(90deg, var(--blush) 0 7.6875%, var(--cream) 7.6875% 15.375%) }
@@ -207,7 +208,7 @@ body.sealed:not(.ready) .envelope{ opacity:0 }
 <div class="snow" id="snow" aria-hidden="true"></div>
 
 <div class="stage">
-  <div class="card" id="card" role="button" tabindex="0" aria-label="聖誕派對邀請卡，點一下或左右拖曳翻面">
+  <div class="card" id="card" role="img" aria-label="聖誕派對邀請卡，點一下或左右拖曳翻面">
 
     <div class="side front">
       <img src="img/stripes.png" alt="Merry Christmas 手寫字與鈴鐺">
@@ -294,8 +295,11 @@ body.sealed:not(.ready) .envelope{ opacity:0 }
   };
   window.addEventListener('pointerup', end);
   window.addEventListener('pointercancel', end);
-  card.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); touched = true; flip(1); }
+  // keyboard: space / arrows turn the card (the card itself never takes focus, so no frame)
+  document.addEventListener('keydown', e => {
+    if (document.body.classList.contains('sealed') || e.target.closest('a, button')) return;
+    if (e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); touched = true; flip(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); touched = true; flip(-1); }
   });
 
   // a small lift of the corner so people see it turns over
