@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Christmas Party・12/25 謝小姐家</title>
+<meta name="description" content="12/25（五）下午 4:00 起，謝小姐家。Dress code：紅色為主、白色為輔。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://peiyichloe.github.io/xmas-party/">
+<meta property="og:title" content="Christmas Party・12/25 謝小姐家">
+<meta property="og:description" content="你收到一封聖誕派對邀請函，點開拆信封 ✉">
+<meta property="og:image" content="https://peiyichloe.github.io/xmas-party/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Space+Mono:wght@400;700&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
@@ -97,12 +106,88 @@ body{
 .sound:hover{ opacity:1 }
 .sound svg{ width:18px; height:18px }
 .sound .off{ display:none } .sound.muted .on{ display:none } .sound.muted .off{ display:block }
+
+/* ---------- envelope intro ---------- */
+.stage{ transition:opacity 1s ease, transform 1.2s cubic-bezier(.22,1,.36,1) }
+body.sealed .stage{ opacity:0; transform:translateY(5%) scale(.94); pointer-events:none }
+.countdown{ margin:0; font-family:var(--mono); font-size:13px; letter-spacing:.22em; text-transform:uppercase; color:var(--deep);
+  opacity:0; transition:opacity 1.2s ease 1.2s }
+body.opened .countdown{ opacity:.85 }
+body.sealed .countdown{ position:absolute; visibility:hidden }
+
+.envelope{
+  position:fixed; left:50%; top:50%; width:min(86vw, 560px); aspect-ratio:1.5/1;
+  transform:translate(-50%,-50%); z-index:20; perspective:1400px;
+  transition:transform 1.1s cubic-bezier(.65,0,.35,1), opacity .9s ease;
+}
+.envelope.gone{ transform:translate(-50%, 70vh) rotate(-4deg); opacity:0; pointer-events:none }
+.env-back, .env-pocket, .env-flap{ position:absolute; inset:0 }
+.env-back{ background:#F7B7B9; border-radius:10px; box-shadow:0 30px 60px rgba(110,40,40,.22), 0 4px 12px rgba(110,40,40,.10) }
+.env-letter{
+  position:absolute; left:6%; right:6%; top:6%; height:88%; border-radius:6px; overflow:hidden;
+  background:repeating-linear-gradient(90deg, var(--blush) 0 7.6875%, var(--cream) 7.6875% 15.375%);
+  box-shadow:0 2px 10px rgba(110,40,40,.15);
+  transition:transform 1.1s cubic-bezier(.22,1,.36,1) .55s;
+}
+.env-letter img{ width:100%; height:100%; object-fit:cover; display:block }
+.envelope.open .env-letter{ transform:translateY(-62%) }
+.env-pocket{
+  background:linear-gradient(180deg,#FFC4C6,#FFBDBF); border-radius:10px;
+  clip-path:polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+}
+.env-pocket::after{ content:""; position:absolute; inset:0; border-radius:10px;
+  background:linear-gradient(155deg, transparent 49.6%, rgba(158,16,22,.10) 50%, transparent 50.6%),
+             linear-gradient(25deg, transparent 49.6%, rgba(158,16,22,.10) 50%, transparent 50.6%) }
+.env-flap{
+  height:58%; background:linear-gradient(180deg,#FFB3B6,#F9A9AD);
+  clip-path:polygon(0 0, 100% 0, 50% 100%); border-radius:10px 10px 0 0;
+  transform-origin:top center; transition:transform .8s cubic-bezier(.65,0,.35,1); z-index:3;
+}
+.envelope.open .env-flap{ transform:rotateX(180deg); z-index:0 }
+.env-letter{ z-index:1 } .env-pocket{ z-index:2 }
+.seal{
+  position:absolute; left:50%; top:58%; width:21%; aspect-ratio:1; transform:translate(-50%,-50%);
+  border-radius:50%; border:0; padding:0; cursor:pointer; z-index:4;
+  background:var(--cream); box-shadow:0 4px 12px rgba(110,40,40,.22), inset 0 0 0 3px #fff, inset 0 0 0 4px rgba(196,30,30,.25);
+  display:grid; place-items:center; transition:transform .5s cubic-bezier(.22,1,.36,1), opacity .5s ease;
+  animation:breathe 2.8s ease-in-out infinite;
+}
+.seal{ background:var(--pink) }
+.seal-gift{ position:relative; overflow:hidden; width:66%; aspect-ratio:195/185; display:block }
+.seal-gift img{ position:absolute; width:820.5%; left:-576.9%; top:-454.1%; max-width:none; display:block }
+.seal:hover{ transform:translate(-50%,-50%) rotate(-6deg) scale(1.06) }
+.envelope.open .seal{ opacity:0; transform:translate(-50%,-50%) scale(.6); pointer-events:none; animation:none }
+@keyframes breathe{ 50%{ box-shadow:0 4px 12px rgba(110,40,40,.22), 0 0 0 9px rgba(196,30,30,.10), inset 0 0 0 3px #fff, inset 0 0 0 4px rgba(196,30,30,.25) } }
+.env-to{ position:absolute; left:0; right:0; bottom:9%; text-align:center; z-index:3;
+  font-family:var(--script); color:var(--deep); font-size:clamp(14px, 3.4vw, 20px); transition:opacity .4s }
+.envelope.open .env-to{ opacity:0 }
+
+/* ---------- snow ---------- */
+.snow{ position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:10 }
+.flake{ position:absolute; top:-12px; border-radius:50%; background:#fff;
+  box-shadow:0 0 6px rgba(255,255,255,.9), 0 0 2px rgba(196,30,30,.35);
+  animation:fall linear infinite, sway ease-in-out infinite alternate }
+@keyframes fall{ to{ transform:translateY(calc(100dvh + 24px)) } }
+@keyframes sway{ from{ margin-left:-14px } to{ margin-left:14px } }
 @media (prefers-reduced-motion: reduce){
-  .card,.side::after{ transition:none }
+  .card,.side::after,.env-letter,.env-flap,.envelope,.stage{ transition:none }
+  .seal{ animation:none } .snow{ display:none }
 }
 </style>
 </head>
-<body>
+<body class="sealed">
+
+<div class="envelope" id="envelope">
+  <div class="env-back"></div>
+  <div class="env-letter"><img src="img/stripes.png" alt=""></div>
+  <div class="env-pocket"></div>
+  <div class="env-flap"></div>
+  <div class="env-to">for you</div>
+  <button class="seal" id="seal" type="button" aria-label="拆開信封">
+    <span class="seal-gift"><img src="img/frame.png" alt=""></span>
+  </button>
+</div>
+<div class="snow" id="snow" aria-hidden="true"></div>
 
 <div class="stage">
   <div class="card" id="card" role="button" tabindex="0" aria-label="聖誕派對邀請卡，點一下或左右拖曳翻面">
@@ -133,6 +218,8 @@ body{
   </div>
 </div>
 
+
+<p class="countdown" id="countdown"></p>
 
 <button class="sound muted" id="sound" type="button" aria-label="播放音樂">
   <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
@@ -189,8 +276,10 @@ body{
       setTimeout(() => { if (!touched) set(angle); }, 700);
       setTimeout(() => card.classList.remove('peek'), 1600);
     };
-    setTimeout(peek, 1200);
-    const loop = setInterval(() => touched ? clearInterval(loop) : peek(), 6000);
+    document.addEventListener('envopened', () => {
+      setTimeout(peek, 2200);
+      const loop = setInterval(() => touched ? clearInterval(loop) : peek(), 6000);
+    }, { once: true });
   }
 
   // gentle tilt toward the mouse
@@ -266,10 +355,59 @@ body{
     if (ctx) { master.gain.setTargetAtTime(0, ctx.currentTime, 0.15); const b = bus; setTimeout(() => b && b.disconnect(), 800); }
     btn.classList.add('muted'); btn.setAttribute('aria-label', '播放音樂');
   }
+  window.xmasMusic = { play: () => { if (!playing && !userMuted) play(); } };
   btn.addEventListener('click', () => { if (playing) { userMuted = true; stop(); } else { userMuted = false; play(); } });
   // browsers only allow sound after a tap: start with the first touch of the card
   card.addEventListener('pointerdown', () => { if (!playing && !userMuted) play(); }, { once: true });
   document.addEventListener('visibilitychange', () => { if (document.hidden && playing) { stop(); } });
+})();
+</script>
+
+<script>
+(() => {
+  const body = document.body, env = document.getElementById('envelope');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function snow() {
+    if (reduce) return;
+    const box = document.getElementById('snow');
+    const n = innerWidth < 600 ? 22 : 36;
+    for (let i = 0; i < n; i++) {
+      const f = document.createElement('span');
+      const size = 2 + Math.random() * 4;
+      f.className = 'flake';
+      f.style.cssText = `left:${Math.random() * 100}%;width:${size}px;height:${size}px;opacity:${.45 + Math.random() * .45};` +
+        `animation-duration:${9 + Math.random() * 10}s,${3 + Math.random() * 3}s;animation-delay:-${Math.random() * 18}s,-${Math.random() * 3}s`;
+      box.appendChild(f);
+    }
+  }
+
+  function countdown() {
+    const el = document.getElementById('countdown');
+    const now = new Date();
+    const party = new Date(2026, 11, 25);
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const days = Math.round((party - today) / 86400000);
+    el.textContent = days > 1 ? `${days} days until the party` : days === 1 ? 'See you tomorrow!' :
+                     days === 0 ? 'It\'s today — see you at 4!' : 'Merry Christmas';
+  }
+
+  function open() {
+    if (env.classList.contains('open')) return;
+    env.classList.add('open');
+    window.xmasMusic && window.xmasMusic.play();
+    setTimeout(() => {
+      env.classList.add('gone');
+      body.classList.remove('sealed'); body.classList.add('opened');
+      snow();
+      document.dispatchEvent(new Event('envopened'));
+    }, reduce ? 0 : 1900);
+    setTimeout(() => env.remove(), reduce ? 50 : 3200);
+  }
+
+  countdown();
+  document.getElementById('seal').addEventListener('click', open);
+  env.addEventListener('click', open);
 })();
 </script>
 </body>
