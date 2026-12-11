@@ -9,84 +9,86 @@
 <meta property="og:image" content="https://peiyichloe.github.io/xmas-party/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Space+Mono:wght@400;700&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Space+Mono:wght@400;700&family=Iansui&display=swap" rel="stylesheet">
 <style>
-:root{ --red:#C41E1E; --deep:#9E1016; --pink:#FFCACA; --ink:#3A2424; --ink-soft:#5C3A3A }
+:root{ --paper:#F6F4F0; --red:#C73E1D; --olive:#4A4A1E; --ink:#2F2E22; --soft:#6B6A55 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{ background:#F3E7E1; min-height:100dvh; display:grid; place-items:center; padding:16px; overflow:hidden; font-family:'LXGW WenKai TC',serif; color:var(--ink) }
+html,body{margin:0}
+body{ background:#ECE8E1; color:var(--ink); font-family:'Iansui',serif; min-height:100dvh;
+  display:flex; justify-content:center; align-items:center; padding:24px 16px }
 
-.sheet{
-  width:min(94vw, calc((100dvh - 32px) * 4 / 3)); aspect-ratio:4/3; position:relative; container-type:size;
-  background:var(--pink) url(img/frame.png) center / 100% 100% no-repeat;
-  border-radius:1.4cqmin; box-shadow:0 2.4cqmin 6cqmin rgba(110,40,40,.20), 0 .3cqmin 1cqmin rgba(110,40,40,.10);
-}
-/* pink patches over the picture's two corner snowflakes */
-.sheet::before,.sheet::after{ content:""; position:absolute; width:10.5%; aspect-ratio:1; border-radius:50%; background:var(--pink); top:9%; }
-.sheet::before{ left:12.6% } .sheet::after{ right:12.2%; top:11%; }
-/* pink panel hides the picture's own middle, keeping only the ribbon frame */
-.inner{
-  position:absolute; left:12%; right:12%; top:15%; bottom:14.4%; background:var(--pink); border-radius:3cqmin;
-  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2.5cqmin; padding:2cqmin 3cqmin;
-}
-h1{ margin:0; font-family:'Homemade Apple',cursive; font-weight:400; color:var(--red); font-size:8cqmin; line-height:1.4 }
-.sub{ font-family:'Space Mono',monospace; font-weight:700; letter-spacing:.3em; color:var(--deep); font-size:2.2cqmin; margin-top:-1.5cqmin }
+.sheet{ width:min(100%, 760px); background:var(--paper); border-radius:14px;
+  box-shadow:0 24px 60px rgba(60,50,30,.16), 0 3px 10px rgba(60,50,30,.08); padding:40px 0 48px; overflow:hidden }
 
-.steps{ list-style:none; margin:0; padding:0; width:100%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2cqmin; position:relative }
-.steps::before{ /* dotted thread through the three moments */
-  content:""; position:absolute; left:16%; right:16%; top:10cqmin; border-top:.35cqmin dotted rgba(158,16,22,.45) }
-.step{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:.8cqmin; position:relative }
-.pic{ position:relative; overflow:hidden; height:20cqmin; flex:none; background:var(--pink) }
-.pic img{ position:absolute; max-width:none; height:auto; display:block }
-/* crops from frame.png (1600x1200) */
-.candles{ aspect-ratio:220/325 } .candles img{ width:727.3%; left:-115.9%; top:-215.4% }
-.tree{ aspect-ratio:460/540; clip-path:polygon(11% 0,89% 0,89% 45%,100% 45%,100% 100%,0 100%,0 45%,11% 45%) }
-.tree img{ width:347.8%; left:-123.9%; top:-88.9% }
-.gift{ aspect-ratio:195/185; height:15cqmin; margin-top:5cqmin } .gift img{ width:820.5%; left:-576.9%; top:-454.1% }
-.time{ font-family:"Space Mono",monospace; font-weight:700; color:var(--red); font-size:3cqmin; margin-top:1cqmin; white-space:nowrap }
-.what{ font-weight:700; font-size:4cqmin; line-height:1.35 }
-.where{ font-family:"Space Mono",monospace; font-weight:700; font-size:2.8cqmin; color:var(--ink-soft); letter-spacing:.1em }
+/* ---------- illustration (picture 1, its old words hidden) ---------- */
+.art{ position:relative; width:100%; aspect-ratio:1400/885; overflow:hidden; container-type:inline-size }
+.full{ position:absolute; width:114.2857%; left:-10.714%; top:-20.339%; aspect-ratio:4/3 }
+.full img{ width:100%; height:100%; display:block }
+.cover{ position:absolute; background:var(--paper) }
+.c-title{ left:35.94%; width:29.38%; top:52.08%; height:20.42%; display:grid; place-items:center }
+.c-tail{ left:55.94%; width:6.25%; top:71.67%; height:3.17% }
+.c-date{ left:4.69%; width:27.2%; top:87.2%; height:6% }
+.c-addr{ left:62.5%; width:34.06%; top:85.42%; height:6.25% }
+.c-title h1{ margin:0; font-family:'Homemade Apple',cursive; font-weight:400; color:var(--red);
+  font-size:6.4cqw; line-height:1.3; white-space:nowrap; transform:rotate(-4deg) }
 
-/* phones held upright: the frame becomes a soft border, steps stack */
-@media (max-aspect-ratio: 1/1){
-  .sheet{ width:min(94vw, calc((100dvh - 32px) * 9 / 16)); aspect-ratio:9/16; background:var(--pink);
-    outline:1.2cqmin solid var(--red); outline-offset:-4cqmin }
-  .inner{ inset:6cqmin; gap:3cqmin }
-  h1{ font-size:12cqmin } .sub{ font-size:3.2cqmin }
-  .steps{ grid-template-columns:1fr; gap:4cqmin }
-  .steps::before{ display:none }
-  .sheet::before,.sheet::after{ display:none }
-  .step{ display:grid; grid-template-columns:24cqmin 1fr; text-align:left; align-items:center; gap:0 5cqmin }
-  .pic{ height:26cqmin; justify-self:center; grid-row:span 3 } .gift{ height:20cqmin; margin-top:0 }
-  .time{ font-size:5.4cqmin; margin:0 } .what{ font-size:6cqmin } .where{ font-size:4.4cqmin }
+/* ---------- schedule ---------- */
+.meta{ text-align:center; margin:8px 0 26px; font-family:'Space Mono',monospace; font-weight:700;
+  font-size:12px; letter-spacing:.38em; color:var(--soft) }
+.meta b{ color:var(--red); font-weight:700 }
+.meta span{ font-family:'Iansui',serif; font-weight:400; font-size:14px; letter-spacing:.2em }
+ol{ list-style:none; margin:0 auto; padding:0; width:min(86%, 560px) }
+li{ display:grid; grid-template-columns:128px 1fr auto; align-items:baseline; gap:0 22px;
+  padding:22px 0; border-top:1px dashed rgba(74,74,30,.35) }
+li:last-child{ border-bottom:1px dashed rgba(74,74,30,.35) }
+.time{ font-family:'Space Mono',monospace; font-weight:700; color:var(--red); font-size:15px; letter-spacing:.04em; white-space:nowrap }
+.time small{ display:block; font-size:11px; color:var(--soft); letter-spacing:.2em; margin-top:4px; font-weight:400 }
+.what{ font-size:28px; line-height:1.3; color:var(--ink) }
+.floor{ font-family:'Space Mono',monospace; font-weight:700; font-size:13px; letter-spacing:.12em; color:var(--olive);
+  border:1.5px solid var(--olive); border-radius:99px; padding:3px 11px; align-self:center }
+.sign{ text-align:center; margin:30px 0 0; font-family:'Homemade Apple',cursive; color:var(--olive); font-size:18px }
+
+@media (max-width:560px){
+  .sheet{ padding:24px 0 36px }
+  li{ grid-template-columns:1fr auto; gap:6px 14px; padding:18px 0 }
+  .time{ grid-column:1 / -1 } .time small{ display:inline; margin-left:10px }
+  .what{ font-size:24px }
 }
 </style>
 </head>
 <body>
 <main class="sheet">
-  <div class="inner">
-    <h1>The Plan</h1>
-    <div class="sub">DEC 25 · 謝小姐家</div>
-    <ol class="steps">
-      <li class="step">
-        <div class="pic candles"><img src="img/frame.png" alt=""></div>
-        <div class="time">16:00 – 18:00</div>
-        <div class="what">一起備菜、裝飾</div>
-      </li>
-      <li class="step">
-        <div class="pic tree"><img src="img/frame.png" alt=""></div>
-        <div class="time">18:00 – 19:30</div>
-        <div class="what">吃飯聊天</div>
-        <div class="where">2F</div>
-      </li>
-      <li class="step">
-        <div class="pic gift"><img src="img/frame.png" alt=""></div>
-        <div class="time">19:30 –</div>
-        <div class="what">交換禮物<br>拍照、玩遊戲</div>
-        <div class="where">1F</div>
-      </li>
-    </ol>
+  <div class="art">
+    <div class="full">
+      <img src="img/plate.png" alt="手繪餐桌：蠟燭、盤子上的櫻桃、刀叉">
+      <div class="cover c-tail"></div>
+      <div class="cover c-addr"></div>
+      <div class="cover c-date"></div>
+      <div class="cover c-title"><h1>The Plan</h1></div>
+    </div>
   </div>
+
+  <p class="meta"><b>DEC 25</b> · <span>謝小姐家</span></p>
+
+  <ol>
+    <li>
+      <div class="time">16:00 – 18:00<small>AFTERNOON</small></div>
+      <div class="what">一起備菜、裝飾</div>
+      <div></div>
+    </li>
+    <li>
+      <div class="time">18:00 – 19:30<small>DINNER</small></div>
+      <div class="what">吃飯聊天</div>
+      <div class="floor">2F</div>
+    </li>
+    <li>
+      <div class="time">19:30 –<small>PARTY TIME</small></div>
+      <div class="what">交換禮物、拍照、玩遊戲</div>
+      <div class="floor">1F</div>
+    </li>
+  </ol>
+
+  <p class="sign">see you there</p>
 </main>
 </body>
 </html>

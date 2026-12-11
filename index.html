@@ -15,12 +15,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Space+Mono:wght@400;700&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Space+Mono:wght@400;700&family=Iansui&display=swap" rel="stylesheet">
 <style>
 :root{
   --red:#C41E1E; --deep:#9E1016; --pink:#FFCACA; --blush:#FFDDDD; --cream:#FFF7EF;
   --ink:#3A2424; --ink-soft:#5C3A3A;
-  --script:'Homemade Apple',cursive; --mono:'Space Mono',monospace; --zh:'LXGW WenKai TC',serif;
+  --script:'Homemade Apple',cursive; --mono:'Space Mono',monospace; --zh:'Iansui',serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
@@ -74,7 +74,7 @@ body{
 .script{ font-family:var(--script); color:var(--red); font-weight:400; line-height:1.45; margin:0 }
 .title{ font-size:6.4cqmin; white-space:nowrap }
 /* tree cropped from frame.png (1600x1200), stars masked off */
-.tree{ position:relative; overflow:hidden; height:56cqmin; aspect-ratio:460/540; flex:none; margin-top:-1cqmin;
+.tree{ position:relative; overflow:hidden; height:49cqmin; aspect-ratio:460/540; flex:none; margin-top:-1cqmin;
   clip-path:polygon(11% 0,89% 0,89% 45%,100% 45%,100% 100%,0 100%,0 45%,11% 45%) }
 .tree img{ position:absolute; width:347.8%; left:-123.9%; top:-88.9%; max-width:none; display:block }
 .list{ width:100%; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.6cqmin 3cqmin; margin-top:2cqmin; text-align:center }
@@ -89,12 +89,17 @@ body{
 .white-word{ color:#FFFFFF; text-shadow:0 0 .3cqmin var(--deep), .25cqmin .25cqmin 0 var(--deep), -.12cqmin -.12cqmin 0 var(--deep) }
 .note{ font-family:var(--zh); color:var(--ink-soft); font-size:2.8cqmin; line-height:1.5; white-space:nowrap }
 
+.plan-link{ margin-top:2.2cqmin; font-family:var(--mono); font-weight:700; font-size:2.3cqmin; letter-spacing:.3em;
+  color:var(--cream); background:var(--deep); text-decoration:none; padding:1.2cqmin 3cqmin; border-radius:99px;
+  min-height:44px; display:inline-flex; align-items:center; gap:1.2cqmin; transition:background .3s }
+.plan-link:hover{ background:var(--red); color:var(--cream) }
 @container (orientation: portrait){
   .back{ justify-content:center; padding:5cqmin 6cqmin }
   .title{ font-size:8cqmin }
   .tree{ height:62cqmin }
   .list{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.4cqmin 3cqmin }
   .label{ font-size:2.6cqmin } .val{ font-size:4cqmin } .val.zh{ font-size:4.6cqmin }
+  .plan-link{ font-size:3cqmin; margin-top:3cqmin }
   .dress .script{ font-size:5.6cqmin } .dress-zh{ font-size:4.4cqmin } .note{ font-size:3.1cqmin }
 }
 
@@ -211,8 +216,9 @@ body.sealed .countdown{ position:absolute; visibility:hidden }
           <span class="script">Red &amp; <span class="white-word">White</span></span>
           <span class="dress-zh">紅色為主．白色為輔</span>
         </div>
-        <div class="note">沒有紅色衣服的話，以白色為主，搭配聖誕帽</div>
+        <div class="note"><span style="font-family:var(--script);color:var(--red)">or</span>　白色為主 — 搭配聖誕帽</div>
       </div>
+      <a class="plan-link" href="plan.html">THE PLAN <span aria-hidden="true">→</span></a>
     </div>
 
   </div>
@@ -245,6 +251,7 @@ body.sealed .countdown{ position:absolute; visibility:hidden }
   // drag to turn (follows the finger), tap to flip
   let startX = null, startY = 0, dx = 0, dragging = false;
   card.addEventListener('pointerdown', e => {
+    if (e.target.closest('a')) return;
     touched = true; startX = e.clientX; startY = e.clientY; dx = 0; dragging = false;
   });
   window.addEventListener('pointermove', e => {
