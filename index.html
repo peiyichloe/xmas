@@ -63,7 +63,7 @@ body{
 
 /* ---------- front ---------- */
 .front{ background:repeating-linear-gradient(90deg, var(--blush) 0 7.6875%, var(--cream) 7.6875% 15.375%) }
-.front .to{ position:absolute; left:50%; bottom:6cqmin; transform:translateX(-50%); margin:0; z-index:1;
+.front .to{ position:absolute; left:0; right:0; bottom:6cqmin; margin:0 auto; z-index:1; -webkit-backface-visibility:hidden; backface-visibility:hidden;
   width:max-content; max-width:82%; padding:1.6cqmin 3.6cqmin 1.8cqmin; background:var(--cream); border-radius:1cqmin;
   box-shadow:0 .4cqmin 1.4cqmin rgba(160,50,60,.12);
   display:flex; flex-wrap:wrap; justify-content:center; align-items:baseline; gap:.2cqmin 2.4cqmin;
