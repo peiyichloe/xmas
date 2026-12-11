@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas Party・12/25 謝小姐家</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Space+Mono:wght@400;700&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#C41E1E; --deep:#9E1016; --pink:#FFCACA; --blush:#FFDDDD; --cream:#FFF7EF;
+  --ink:#3A2424; --ink-soft:#5C3A3A;
+  --script:'Homemade Apple',cursive; --mono:'Space Mono',monospace; --zh:'LXGW WenKai TC',serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  background:#F3E7E1; color:var(--ink); font-family:var(--zh);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px;
+  min-height:100dvh; padding:16px; overflow:hidden;
+}
+
+/* ---------- card ---------- */
+.stage{ perspective:2200px }
+.card{
+  --w:min(92vw, calc((100dvh - 120px) * 4 / 3));
+  width:var(--w); aspect-ratio:4/3; position:relative; container-type:size;
+  transform-style:preserve-3d; cursor:pointer;
+  transform:rotateX(var(--tx,0deg)) rotateY(calc(var(--flip,0deg) + var(--ty,0deg)));
+  transition:transform 1.3s cubic-bezier(.65,0,.25,1);
+  -webkit-tap-highlight-color:transparent;
+}
+@media (max-aspect-ratio: 1/1){
+  .card{ --w:min(92vw, calc((100dvh - 120px) * 3 / 4)); aspect-ratio:3/4; }
+}
+.card{ cursor:grab; touch-action:pan-y }
+.card.dragging{ transition:none; cursor:grabbing }
+.card.tilting{ transition:transform .5s cubic-bezier(.22,1,.36,1) }
+.card.peek{ transition:transform .9s cubic-bezier(.45,0,.2,1) }
+.side{
+  position:absolute; inset:0; border-radius:1.6cqmin; overflow:hidden;
+  backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  box-shadow:0 2.4cqmin 6cqmin rgba(110,40,40,.20), 0 .3cqmin 1cqmin rgba(110,40,40,.10);
+}
+.side::after{ /* soft light that slides across during the turn */
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(105deg, transparent 35%, rgba(255,255,255,.28) 50%, transparent 65%);
+  transform:translateX(-120%); transition:transform 1.3s cubic-bezier(.65,0,.25,1);
+}
+.card.is-back .side::after{ transform:translateX(120%) }
+.card.dragging .side::after{ transition:none }
+.back{ transform:rotateY(180deg) }
+
+/* ---------- front ---------- */
+.front{ background:repeating-linear-gradient(90deg, var(--blush) 0 7.6875%, var(--cream) 7.6875% 15.375%) }
+.front img{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:block }
+
+/* ---------- back ---------- */
+.back{
+  background:var(--pink);
+  display:flex; flex-direction:column; align-items:center;
+  padding:3.5cqmin 7cqmin 4cqmin;
+}
+.script{ font-family:var(--script); color:var(--red); font-weight:400; line-height:1.45; margin:0 }
+.title{ font-size:6.4cqmin; white-space:nowrap }
+/* tree cropped from frame.png (1600x1200), stars masked off */
+.tree{ position:relative; overflow:hidden; height:56cqmin; aspect-ratio:460/540; flex:none; margin-top:-1cqmin;
+  clip-path:polygon(11% 0,89% 0,89% 45%,100% 45%,100% 100%,0 100%,0 45%,11% 45%) }
+.tree img{ position:absolute; width:347.8%; left:-123.9%; top:-88.9%; max-width:none; display:block }
+.list{ width:100%; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.6cqmin 3cqmin; margin-top:2cqmin; text-align:center }
+.label{ font-family:var(--mono); font-weight:700; letter-spacing:.25em; color:var(--red); font-size:2cqmin; margin-bottom:.3cqmin }
+.val{ font-family:var(--mono); font-weight:700; color:var(--ink); font-size:3.1cqmin; line-height:1.3 }
+.val.zh{ font-family:var(--zh); font-size:3.5cqmin }
+.dress{ width:100%; border-top:.25cqmin solid rgba(158,16,22,.35); margin-top:2.2cqmin; padding-top:1.8cqmin;
+  display:flex; flex-direction:column; align-items:center; gap:.4cqmin; text-align:center }
+.dress-head{ display:flex; align-items:baseline; justify-content:center; gap:0 2.4cqmin; flex-wrap:wrap }
+.dress .script{ font-size:4.4cqmin }
+.dress-zh{ font-family:var(--zh); font-weight:700; color:var(--ink); font-size:3.5cqmin }
+.white-word{ color:#FFFFFF; text-shadow:0 0 .3cqmin var(--deep), .25cqmin .25cqmin 0 var(--deep), -.12cqmin -.12cqmin 0 var(--deep) }
+.note{ font-family:var(--zh); color:var(--ink-soft); font-size:2.8cqmin; line-height:1.5; white-space:nowrap }
+
+@container (orientation: portrait){
+  .back{ justify-content:center; padding:5cqmin 6cqmin }
+  .title{ font-size:8cqmin }
+  .tree{ height:62cqmin }
+  .list{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.4cqmin 3cqmin }
+  .label{ font-size:2.6cqmin } .val{ font-size:4cqmin } .val.zh{ font-size:4.6cqmin }
+  .dress .script{ font-size:5.6cqmin } .dress-zh{ font-size:4.4cqmin } .note{ font-size:3.1cqmin }
+}
+
+
+/* ---------- sound toggle ---------- */
+.sound{ position:fixed; top:16px; right:16px; width:44px; height:44px; border-radius:50%;
+  border:1px solid rgba(158,16,22,.25); background:rgba(255,247,239,.7); color:var(--deep);
+  display:grid; place-items:center; cursor:pointer; opacity:.6; transition:opacity .3s; backdrop-filter:blur(6px) }
+.sound:hover{ opacity:1 }
+.sound svg{ width:18px; height:18px }
+.sound .off{ display:none } .sound.muted .on{ display:none } .sound.muted .off{ display:block }
+@media (prefers-reduced-motion: reduce){
+  .card,.side::after{ transition:none }
+}
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="card" id="card" role="button" tabindex="0" aria-label="聖誕派對邀請卡，點一下或左右拖曳翻面">
+
+    <div class="side front">
+      <img src="img/stripes.png" alt="Merry Christmas 手寫字與鈴鐺">
+    </div>
+
+    <div class="side back">
+      <h1 class="script title">Christmas Party</h1>
+      <div class="tree"><img src="img/frame.png" alt="手繪聖誕樹"></div>
+      <div class="list">
+        <div><div class="label">DATE</div><div class="val">FRI, DEC 25</div></div>
+        <div><div class="label">TIME</div><div class="val">4:00 PM –</div></div>
+        <div><div class="label">HOST</div><div class="val zh">美麗的謝小姐</div></div>
+        <div><div class="label">PLACE</div><div class="val zh">謝小姐家</div></div>
+      </div>
+      <div class="dress">
+        <div class="dress-head">
+          <span class="label">DRESS CODE</span>
+          <span class="script">Red &amp; <span class="white-word">White</span></span>
+          <span class="dress-zh">紅色為主．白色為輔</span>
+        </div>
+        <div class="note">沒有紅色衣服的話，以白色為主，搭配聖誕帽</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<button class="sound muted" id="sound" type="button" aria-label="播放音樂">
+  <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+</button>
+
+<script>
+(() => {
+  const card = document.getElementById('card');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let angle = 0;            // 0 = front, 180 = back
+  let touched = false, busy = 0;
+
+  const set = (deg) => card.style.setProperty('--flip', deg + 'deg');
+  const settle = (deg) => {
+    angle = deg; busy = Date.now() + 1300;
+    card.classList.remove('dragging', 'tilting', 'peek');
+    card.classList.toggle('is-back', ((deg % 360) + 360) % 360 === 180);
+    set(deg);
+  };
+  const flip = (dir = 1) => settle(angle + 180 * dir);
+
+  // drag to turn (follows the finger), tap to flip
+  let startX = null, startY = 0, dx = 0, dragging = false;
+  card.addEventListener('pointerdown', e => {
+    touched = true; startX = e.clientX; startY = e.clientY; dx = 0; dragging = false;
+  });
+  window.addEventListener('pointermove', e => {
+    if (startX === null) return;
+    dx = e.clientX - startX;
+    if (!dragging && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - startY)) {
+      dragging = true; card.classList.add('dragging'); card.setPointerCapture?.(e.pointerId);
+    }
+    if (dragging) set(angle + dx / card.offsetWidth * 180);
+  });
+  const end = () => {
+    if (startX === null) return;
+    const w = card.offsetWidth; startX = null;
+    if (!dragging) { flip(1); return; }
+    dragging = false;
+    if (Math.abs(dx) > w * 0.15) flip(dx > 0 ? 1 : -1); else settle(angle);
+  };
+  window.addEventListener('pointerup', end);
+  window.addEventListener('pointercancel', end);
+  card.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); touched = true; flip(1); }
+  });
+
+  // a small lift of the corner so people see it turns over
+  if (!reduce) {
+    const peek = () => {
+      if (touched) return;
+      card.classList.add('peek'); set(angle - 28);
+      setTimeout(() => { if (!touched) set(angle); }, 700);
+      setTimeout(() => card.classList.remove('peek'), 1600);
+    };
+    setTimeout(peek, 1200);
+    const loop = setInterval(() => touched ? clearInterval(loop) : peek(), 6000);
+  }
+
+  // gentle tilt toward the mouse
+  if (matchMedia('(hover: hover)').matches && !reduce) {
+    let t;
+    document.addEventListener('pointermove', e => {
+      if (Date.now() < busy || startX !== null || card.classList.contains('peek')) return;
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - (r.left + r.width / 2)) / r.width;
+      const y = (e.clientY - (r.top + r.height / 2)) / r.height;
+      card.classList.add('tilting');
+      card.style.setProperty('--ty', (Math.max(-1, Math.min(1, x)) * 5).toFixed(2) + 'deg');
+      card.style.setProperty('--tx', (Math.max(-1, Math.min(1, -y)) * 4).toFixed(2) + 'deg');
+      clearTimeout(t); t = setTimeout(() => card.classList.remove('tilting'), 500);
+    });
+  }
+})();
+</script>
+
+<script>
+// Music-box "Jingle Bells" (public-domain tune), synthesized in the browser
+(() => {
+  const btn = document.getElementById('sound');
+  const card = document.getElementById('card');
+  let bus, ctx, master, playing = false, timer, userMuted = false;
+  const N = { C4:261.63, D4:293.66, E4:329.63, F4:349.23, G4:392.00, A4:440.00, B4:493.88,
+              C5:523.25, D5:587.33, E5:659.25, F5:698.46, G5:783.99, A5:880.00, C3:130.81, F3:174.61, G3:196.00 };
+  const q = 0.34;
+  // [note, beats]
+  const verse = [['E5',1],['E5',1],['E5',2], ['E5',1],['E5',1],['E5',2], ['E5',1],['G5',1],['C5',1.5],['D5',.5], ['E5',4],
+                 ['F5',1],['F5',1],['F5',1.5],['F5',.5], ['F5',1],['E5',1],['E5',1],['E5',.5],['E5',.5],
+                 ['E5',1],['D5',1],['D5',1],['E5',1], ['D5',2],['G5',2],
+                 ['E5',1],['E5',1],['E5',2], ['E5',1],['E5',1],['E5',2], ['E5',1],['G5',1],['C5',1.5],['D5',.5], ['E5',4],
+                 ['F5',1],['F5',1],['F5',1.5],['F5',.5], ['F5',1],['E5',1],['E5',1],['E5',.5],['E5',.5],
+                 ['G5',1],['G5',1],['F5',1],['D5',1], ['C5',4]];
+  const bass = ['C3','C3','C3','C3','F3','C3','G3','G3','C3','C3','C3','C3','F3','C3','G3','C3'];
+
+  function tine(freq, t, vol, len) {
+    [[1, 1], [2, .25], [3.98, .08]].forEach(([m, g]) => {
+      const o = ctx.createOscillator(), a = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = freq * m;
+      a.gain.setValueAtTime(0, t);
+      a.gain.linearRampToValueAtTime(vol * g, t + 0.006);
+      a.gain.exponentialRampToValueAtTime(0.0001, t + len / m);
+      o.connect(a); a.connect(bus); o.start(t); o.stop(t + len + 0.1);
+    });
+  }
+  function scheduleLoop(start) {
+    let t = start;
+    verse.forEach(([n, b]) => { tine(N[n], t, 0.22, 1.6); t += b * q; });
+    bass.forEach((n, i) => tine(N[n], start + i * 4 * q, 0.12, 2.4));
+    const len = t - start + 2 * q;
+    timer = setTimeout(() => { if (playing) scheduleLoop(start + len); }, (len - 0.5) * 1000 + (start - ctx.currentTime) * 1000);
+  }
+  function setup() {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    master = ctx.createGain(); master.gain.value = 0;
+    const delay = ctx.createDelay(), fb = ctx.createGain(), wet = ctx.createGain();
+    delay.delayTime.value = 0.23; fb.gain.value = 0.28; wet.gain.value = 0.3;
+    master.connect(ctx.destination); master.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(wet); wet.connect(ctx.destination);
+  }
+  function play() {
+    if (!ctx) setup();
+    ctx.resume(); playing = true;
+    bus = ctx.createGain(); bus.connect(master);
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setTargetAtTime(0.5, ctx.currentTime, 0.4);
+    clearTimeout(timer); scheduleLoop(ctx.currentTime + 0.1);
+    btn.classList.remove('muted'); btn.setAttribute('aria-label', '關閉音樂');
+  }
+  function stop() {
+    playing = false; clearTimeout(timer);
+    if (ctx) { master.gain.setTargetAtTime(0, ctx.currentTime, 0.15); const b = bus; setTimeout(() => b && b.disconnect(), 800); }
+    btn.classList.add('muted'); btn.setAttribute('aria-label', '播放音樂');
+  }
+  btn.addEventListener('click', () => { if (playing) { userMuted = true; stop(); } else { userMuted = false; play(); } });
+  // browsers only allow sound after a tap: start with the first touch of the card
+  card.addEventListener('pointerdown', () => { if (!playing && !userMuted) play(); }, { once: true });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && playing) { stop(); } });
+})();
+</script>
+</body>
+</html>
