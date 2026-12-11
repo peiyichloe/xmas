@@ -73,6 +73,7 @@ body{
   .front .to{ bottom:3.6cqmin; max-width:94%; flex-wrap:nowrap; white-space:nowrap; padding:1cqmin 3cqmin; gap:0 2cqmin; font-size:2.1cqmin }
   .front .to-label{ width:auto; font-size:2.8cqmin; line-height:1.2 }
 }
+.card.facing-back .front .to{ visibility:hidden }
 .front img{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:block }
 
 /* ---------- back ---------- */
@@ -244,7 +245,11 @@ body.sealed .countdown{ position:absolute; visibility:hidden }
   let angle = 0;            // 0 = front, 180 = back
   let touched = false, busy = 0;
 
-  const set = (deg) => card.style.setProperty('--flip', deg + 'deg');
+  const set = (deg) => {
+    card.style.setProperty('--flip', deg + 'deg');
+    const d = ((deg % 360) + 360) % 360;              // which face points at us
+    card.classList.toggle('facing-back', d > 90 && d < 270);
+  };
   const settle = (deg) => {
     angle = deg; busy = Date.now() + 1300;
     card.classList.remove('dragging', 'tilting', 'peek');
