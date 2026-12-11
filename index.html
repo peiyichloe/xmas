@@ -13,6 +13,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="img/bailey.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Space+Mono:wght@400;700&family=Iansui&display=swap" rel="stylesheet">
@@ -132,6 +133,7 @@ body.opened .countdown{ opacity:.85 }
 body.sealed .countdown{ position:absolute; visibility:hidden }
 
 .envelope{
+  opacity:1;
   position:fixed; left:50%; top:52%; width:min(84vw, 520px); aspect-ratio:3/2;
   transform:translate(-50%,-50%); z-index:20; perspective:1400px; cursor:pointer;
   filter:drop-shadow(0 26px 34px rgba(110,40,40,.20)) drop-shadow(0 3px 6px rgba(110,40,40,.10));
@@ -152,7 +154,7 @@ body.sealed .countdown{ position:absolute; visibility:hidden }
 .env-flap{ z-index:3; transform-origin:50% 0; transition:transform .8s cubic-bezier(.65,0,.35,1) }
 .envelope.open .env-flap{ transform:rotateX(180deg); z-index:0 }
 .seal{
-  position:absolute; left:50%; top:47%; width:28%; aspect-ratio:512/520; transform:translate(-50%,-50%);
+  position:absolute; left:50%; top:47%; width:28%; aspect-ratio:315/320; transform:translate(-50%,-50%);
   border:0; padding:0; cursor:pointer; z-index:4; background:none;
   transition:transform .5s cubic-bezier(.22,1,.36,1), opacity .5s ease;
   animation:breathe 2.8s ease-in-out infinite;
@@ -175,6 +177,7 @@ body.sealed .countdown{ position:absolute; visibility:hidden }
   .card,.side::after,.env-letter,.env-flap,.envelope,.stage{ transition:none }
   .seal{ animation:none } .snow{ display:none }
 }
+body.sealed:not(.ready) .envelope{ opacity:0 }
 </style>
 </head>
 <body class="sealed">
@@ -194,7 +197,7 @@ body.sealed .countdown{ position:absolute; visibility:hidden }
     <path d="M0 7 Q0 0 7 0 L293 0 Q300 0 300 7 L163 106 Q150 115 137 106 Z" fill="#F6B9BD" stroke="rgba(160,50,60,.16)" stroke-width="1"/>
   </svg>
   <button class="seal" id="seal" type="button" aria-label="拆開信封">
-    <img class="seal-dog" src="img/bailey.png" alt="Bailey">
+    <img class="seal-dog" src="img/bailey.webp" alt="Bailey" fetchpriority="high" decoding="sync">
   </button>
 </div>
 <div class="snow" id="snow" aria-hidden="true"></div>
@@ -430,6 +433,9 @@ body.sealed .countdown{ position:absolute; visibility:hidden }
     setTimeout(() => document.dispatchEvent(new Event('showback')), 400);
     return;
   }
+  const dogImg = document.querySelector('.seal-dog');
+  const ready = () => body.classList.add('ready');
+  if (dogImg.complete) ready(); else { dogImg.addEventListener('load', ready); dogImg.addEventListener('error', ready); setTimeout(ready, 2500); }
   document.getElementById('seal').addEventListener('click', open);
   env.addEventListener('click', open);
 })();
